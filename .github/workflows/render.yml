@@ -1,0 +1,42 @@
+
+name: Science Video Studio
+
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "视频主题"
+        required: true
+        default: "太阳为什么会发光？"
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: 获取项目代码
+        uses: actions/checkout@v6
+
+      - name: 检查云端环境
+        run: |
+          echo "Science Video Studio 云端测试成功！"
+          python --version
+          node --version
+          ffmpeg -version
+
+      - name: 创建测试文件
+        env:
+          TOPIC: ${{ inputs.topic }}
+        run: |
+          mkdir -p output
+          echo "视频主题：$TOPIC" > output/result.txt
+          echo "云端执行成功！" >> output/result.txt
+
+      - name: 保存测试结果
+        uses: actions/upload-artifact@v4
+        with:
+          name: science-video-test
+          path: output/
