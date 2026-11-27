@@ -1,38 +1,38 @@
 
-姓名: 科学视频工作室
+name: Science Video Studio
 
-在……之上:
-workflow_dispatch:
-输入:
-主题:
-描述: "视频主题"
-必填: 正确
-默认: "太阳为什么会发光？"
+on:
+  workflow_dispatch:
+    inputs:
+      topic:
+        description: "视频主题"
+        required: true
+        default: "太阳为什么会发光？"
 
-权限:
-内容: 读
+permissions:
+  contents: read
 
-招聘:
-测试:
-连续的: 如何使用Ubuntu
+jobs:
+  test:
+    runs-on: ubuntu-latest
 
-步骤:
-      - 姓名: 获取项目代码
-uses: 操作/结帐@v6
+    steps:
+      - name: 获取项目代码
+        uses: actions/checkout@v6
 
-      - 姓名: 检查云端环境
-跑: |
-echo”科学视频工作室云端测试成功！"
+      - name: 检查云端环境
+        run: |
+          echo "Science Video Studio 云端测试成功！"
           python --version
           node --version
           ffmpeg -version
 
-      - 姓名: 创建测试文件
-env:
-主题: ${{inputs.topic}}
-跑: |
+      - name: 创建测试文件
+        env:
+          TOPIC: ${{ inputs.topic }}
+        run: |
           mkdir -p output
-echo"视频主题：$topic">output/result.txt
+          echo "视频主题：$TOPIC" > output/result.txt
           echo "云端执行成功！" >> output/result.txt
 
       - name: 保存测试结果
